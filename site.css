@@ -1,0 +1,348 @@
+/* ================= Global ================= */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: #f8f8f8;
+    color: #333;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+a {
+    color: inherit;
+}
+
+/* ================= Header ================= */
+header {
+    background: #111;
+    color: white;
+    padding: 15px 30px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.menu {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #00aaff;
+}
+
+nav {
+    display: flex;
+    gap: 15px;
+}
+
+nav a {
+    text-decoration: none;
+    padding: 10px 15px;
+    font-size: 18px;
+    border-radius: 8px;
+    transition: 0.3s;
+    color: white;
+}
+
+nav a:hover {
+    background-color: #00aaff;
+    color: white;
+}
+
+.sous_menu a {
+    text-decoration: none;
+    padding: 10px 15px;
+    font-size: 18px;
+    background-color: #ffd700;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.sous_menu a:hover {
+    background-color: #e6c200;
+}
+
+/* Burger menu for mobile */
+.burger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+.burger div {
+    width: 25px;
+    height: 3px;
+    background-color: white;
+    margin: 4px;
+    transition: 0.3s;
+}
+
+/* Menu mobile activé */
+nav.nav-active {
+    display: flex;
+    flex-direction: column;
+    background-color: #111;
+    position: absolute;
+    top: 60px; /* hauteur du header */
+    right: 30px;
+    width: 200px;
+    padding: 20px;
+    border-radius: 10px;
+    gap: 15px;
+}
+
+/* Animation du burger */
+.burger.toggle div:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+.burger.toggle div:nth-child(2) {
+    opacity: 0;
+}
+.burger.toggle div:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+}
+
+
+/* ================= Hero Section ================= */
+.hero {
+    height: 100vh;
+    width: 100%;
+    background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.7)), url('./img/VOITURE4.jpg') center/cover no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    animation: slideIn 1s ease-out;
+}
+
+.hero a {
+    padding: 12px 25px;
+    font-size: 1.2rem;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    background-color: #387feb;
+    transition: 0.3s;
+    animation: slideIn 1s ease-out 0.5s;
+    animation-fill-mode: forwards;
+    opacity: 0;
+}
+
+.hero a:hover {
+    background-color: #235ecf;
+}
+
+/* ================= Sections ================= */
+h2 {
+    text-align: center;
+    font-size: 2rem;
+    color: #00aaff;
+    margin: 40px 0 20px;
+}
+
+/* ================= Vehicles ================= */
+.grande_div3 {
+    background-color: #c5b091;
+    padding: 30px 20px;
+}
+
+.vehicle-list, .service-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.vehicle-card, .service-card {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    width: 280px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.vehicle-card:hover, .service-card:hover {
+    transform: translateY(-5px);
+}
+
+.vehicle-card img, .service-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.vehicle-card button {
+    background-color: #387feb;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 6px;
+    margin-top: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.vehicle-card button:hover {
+    background-color: #235ecf;
+}
+
+/* ================= Testimonials ================= */
+.testimonial-list {
+    display: flex;
+    overflow-x: auto;
+    gap: 20px;
+    padding: 20px;
+}
+
+.testimonial-card {
+    flex: 0 0 auto;
+    padding: 20px;
+    background: #fff;
+    border-radius: 10px;
+    min-width: 300px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* ================= Footer ================= */
+footer {
+    background-color: #111;
+    color: white;
+    padding: 50px 30px 30px 30px;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.footer-contact, .footer-info {
+    flex: 1 1 300px;
+}
+
+footer h1, footer h3 {
+    color: #00aaff;
+    margin-bottom: 15px;
+}
+
+footer input, footer textarea, footer button {
+    width: 100%;
+    padding: 10px;
+    margin: 5px 0;
+    border-radius: 50px;
+    border: none;
+    font-size: 1rem;
+}
+
+footer button {
+    background-color: #387feb;
+    color: white;
+    cursor: pointer;
+}
+
+footer button:hover {
+    background-color: #235ecf;
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 30px;
+    color: #aaa;
+}
+
+/* ================= Responsive ================= */
+@media (max-width: 1024px) {
+    .hero {
+        height: 70vh;
+    }
+}
+
+@media (max-width: 768px) {
+    nav { display: none; }
+    .burger { display: flex; }
+    .vehicle-card, .service-card { width: 90%; }
+    .footer-container { flex-direction: column; }
+}
+
+@media (max-width: 480px) {
+    .hero h1 { font-size: 2rem; }
+    .hero a { font-size: 1rem; padding: 10px 20px; }
+}
+
+/* ================= Animations ================= */
+@keyframes slideIn {
+    from { transform: translateY(50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+@keyframes zoomIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* ================= Scrollbar Styling ================= */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+/* ================= Additional Enhancements ================= */
+button, a { outline: none; }
+button:focus, a:focus { box-shadow: 0 0 0 3px rgba(0, 170, 255, 0.5); }
+img { display: block; }
+a { cursor: pointer; }
+.text-center { text-align: center; }
+.mt-20 { margin-top: 20px; }
+.mb-20 { margin-bottom: 20px; }
+.p-20 { padding: 20px; }        
+.bg-primary { background-color: #00aaff; color: white; }
+.bg-secondary { background-color: #387feb; color: white; }
+.bg-accent { background-color: #ffd700; color: black; }
+.border-radius { border-radius: 10px; }
+.shadow { box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+.transition { transition: all 0.3s ease; }
+.hover-scale:hover { transform: scale(1.05); }  
+.fade-in { animation: fadeIn 1s ease-out; }
+.zoom-in { animation: zoomIn 0.5s ease-out; }
+.slide-in { animation: slideIn 0.5s ease-out; }
+.animation-delay-1 { animation-delay: 0.1s; }
+.animation-delay-2 { animation-delay: 0.2s; }
+.animation-delay-3 { animation-delay: 0.3s; }
+.animation-delay-4 { animation-delay: 0.4s; }
+
+
+                
